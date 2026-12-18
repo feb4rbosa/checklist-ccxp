@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Checklist CCXP — sitemap para o Google Search Console.
+     No GitHub Pages, este arquivo deve ficar na RAIZ do repositório
+     (mesma pasta do index.html), como "sitemap.xml".
+     URL pública: https://feb4rbosa.github.io/checklist-ccxp/sitemap.xml -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://feb4rbosa.github.io/checklist-ccxp/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

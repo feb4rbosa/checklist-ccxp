@@ -1,0 +1,11 @@
+# Checklist CCXP — robots.txt
+# No GitHub Pages, este arquivo deve ficar na RAIZ do repositório
+# (mesma pasta do index.html), como "robots.txt".
+# Observação: buscadores leem o robots.txt da raiz do DOMÍNIO
+# (https://feb4rbosa.github.io/robots.txt); em subpasta de projeto
+# ele tem efeito limitado — por isso o sitemap também deve ser
+# enviado manualmente no Google Search Console.
+User-agent: *
+Allow: /
+
+Sitemap: https://feb4rbosa.github.io/checklist-ccxp/sitemap.xml

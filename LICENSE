@@ -1,15 +1,32 @@
-Copyright (c) 2026 Felipe Barbosa Franceliano (@feb4rbosa). Todos os direitos reservados.
+Checklist CCXP — Monte o seu roteiro
+© 2026 Felipe Barbosa Franceliano (@feb4rbosa). Todos os direitos reservados.
 
-AVISO DE PROPRIEDADE INTELECTUAL E LICENÇA RESTRITA:
+LICENÇA RESTRITA — VISUALIZAÇÃO E AUDITORIA
 
-O código-fonte, a identidade visual, os fluxos, o design de interface e os elementos gráficos associados ao projeto "Checklist CCXP" são de propriedade exclusiva do autor acima identificado, protegidos pela Lei de Software (Lei nº 9.609/98) e pela Lei de Direitos Autorais (Lei nº 9.610/98).
+Este projeto (código-fonte, textos, imagens e demais arquivos deste
+repositório) é disponibilizado publicamente apenas para fins de:
 
-É permitido:
-- Visualizar e auditar o código-fonte neste repositório exclusivamente para fins de avaliação técnica, recrutamento ou estudo individual.
+  1. Avaliação técnica;
+  2. Recrutamento (análise de portfólio); e
+  3. Estudo individual.
 
-É estritamente proibido, sem autorização prévia e por escrito do autor:
-- Copiar, clonar, redistribuir, hospedar ou publicar este projeto (no todo ou em partes) sob o mesmo nome ou marca diferente.
-- Utilizar este código-fonte, design ou identidade visual para fins comerciais, monetização ou prestação de serviços a terceiros.
-- Remover os créditos de autoria originais (@feb4rbosa).
+SEM autorização prévia e expressa do autor, é PROIBIDO:
 
-Para licenciamento comercial ou parcerias, entre em contato via Instagram: https://instagram.com/feb4rbosa
+  a) Copiar, clonar, reproduzir ou republicar o projeto, no todo ou em
+     parte, em qualquer meio;
+  b) Redistribuir, sublicenciar, vender, alugar ou explorar comercialmente
+     o projeto ou qualquer parte dele;
+  c) Criar obras derivadas a partir deste código ou conteúdo;
+  d) Remover, alterar ou ocultar os créditos, avisos de direitos autorais
+     ou esta licença.
+
+Nenhuma permissão além das expressamente descritas acima é concedida por
+esta licença. Todos os direitos não concedidos expressamente são reservados
+ao autor.
+
+O projeto é uma iniciativa independente e não oficial, sem vínculo com a
+organização da CCXP. Marcas, nomes e materiais de terceiros citados ou
+exibidos pertencem aos seus respectivos titulares.
+
+Para qualquer uso além do permitido acima, entre em contato com o autor:
+Felipe Barbosa Franceliano (@feb4rbosa) — felipefranceliano@gmail.com
