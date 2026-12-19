@@ -94,6 +94,10 @@
   .hero h1{font-family:"Archivo",sans-serif;font-weight:900;line-height:.9;letter-spacing:-.02em;font-size:clamp(44px,11vw,76px);margin:0;text-transform:uppercase;text-shadow:4px 4px 0 rgba(255,92,0,.55)}
   .hero h1 span{color:var(--yellow);display:block;text-shadow:4px 4px 0 rgba(255,46,126,.5)}
   .hero p.lead{margin:12px 0 0;font-size:16px;line-height:1.55;color:#E8E4D2;max-width:580px}
+  .hero-actions{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+  .hero-actions[hidden]{display:none !important}
+  .hero .install-btn{min-width:190px;justify-content:center}
+  .install-note{font-size:13px;font-weight:700;color:#E8E4D2}
 
   /* Feitiço de entrada do título principal — as letras se materializam com brilho e faíscas */
   .hero h1{position:relative}
@@ -139,7 +143,7 @@
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(calc(100% + 30px));opacity:0;pointer-events:none;background:var(--teal-dark);color:#D9FFF6;border:1.5px solid var(--teal);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;z-index:60;transition:transform .35s ease,opacity .35s ease;box-shadow:var(--shadow);max-width:92vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
   .toast.leaving{transform:translateX(-50%) translateY(-20px);opacity:0}
-  .back-to-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);border:2px solid #000;box-shadow:0 4px 0 #000,0 8px 20px rgba(0,0,0,.45);display:grid;place-items:center;cursor:pointer;z-index:55;opacity:1;visibility:visible;transform:translateY(0);transition:opacity .25s ease,transform .25s ease,visibility .25s;padding:0}
+  .back-to-top{position:fixed;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);border:2px solid #000;box-shadow:0 4px 0 #000,0 8px 20px rgba(0,0,0,.45);display:grid;place-items:center;cursor:pointer;z-index:55;opacity:1;visibility:visible;transform:translateY(0);transition:opacity .25s ease,transform .25s ease,visibility .25s;padding:0}
   .back-to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
   .back-to-top:active{transform:translateY(2px);box-shadow:0 2px 0 #000,0 6px 14px rgba(0,0,0,.4)}
   .back-to-top:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
@@ -321,11 +325,19 @@
   @keyframes searchFlash{0%{box-shadow:0 0 0 0 rgba(255,212,0,.7)}100%{box-shadow:0 0 0 16px rgba(255,212,0,0)}}
   .item.search-flash{animation:searchFlash 1s ease 2}
   footer{max-width:760px;margin:0 auto;padding:0 18px 28px;color:var(--muted);font-size:13px;line-height:1.65;text-align:center}
-  .copyright-bar{max-width:760px;margin:0 auto;padding:16px 84px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center}
+  .copyright-bar{max-width:760px;margin:0 auto;padding:18px 84px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center}
+  .copyright-copy{margin:0}
   .copyright-bar strong{color:var(--muted-strong);font-weight:700}
   .copyright-bar a{color:var(--yellow);font-weight:700;text-decoration:none}
   .copyright-bar a:hover{text-decoration:underline}
-  @media (max-width:560px){.copyright-bar{padding-left:18px;padding-right:82px;text-align:left}}
+  @media (max-width:560px){
+    /* No celular, tudo centrado de verdade: respiros iguais dos dois lados e
+       espaço reservado embaixo para o botão voltar-ao-topo não cobrir os links. */
+    .copyright-bar{padding:18px 16px calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+    .copyright-copy strong,.copyright-copy span{display:block}
+    .copyright-bar .legal-links{gap:2px 12px}
+    .copyright-bar .legal-link{white-space:nowrap}
+  }
   .support-box{max-width:640px;margin:22px auto 0;text-align:center;background:var(--card);border:1px solid var(--line-strong);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow)}
   .support-box h3{margin:0;font-family:"Archivo",sans-serif;font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--ink)}
   .support-box h3 span{color:var(--yellow)}
@@ -505,13 +517,16 @@
   .brindes-note{font-size:13px;color:var(--orange-text);background:var(--orange-soft);border:1px solid #5A2A12;border-radius:12px;padding:10px 12px;line-height:1.55;margin-top:12px}
 
   /* LGPD + PWA — banner de cookies, modais legais e botão Instalar App (mesma identidade) */
-  .legal-links{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;margin-top:10px}
-  .legal-link{background:none;border:0;padding:4px 2px;color:var(--muted);font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .legal-links{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:center;align-items:center;margin-top:8px}
+  .legal-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;background:none;border:0;padding:6px 2px;color:var(--muted);font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .legal-link:hover,.legal-link:focus-visible{color:var(--yellow)}
-  .install-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #000}
-  .install-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
-  .install-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-  .install-btn svg{color:var(--yellow)}
+  /* Um único Instalar App, bem visível no topo (hero), nas duas edições. */
+  .install-btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:999px;border:2px solid #000;background:var(--yellow);color:var(--yellow-ink);font-family:"Archivo",sans-serif;font-size:15px;font-weight:900;letter-spacing:.01em;cursor:pointer;box-shadow:0 4px 0 #000}
+  .install-btn:hover{filter:brightness(1.05)}
+  .install-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #000}
+  .install-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  .install-btn svg{color:inherit;flex:0 0 auto}
+  .install-btn[hidden]{display:none !important}
   .cookie-banner{position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;max-width:560px;margin:0 auto;background:var(--card);border:1.5px solid var(--line-strong);border-radius:14px;box-shadow:0 4px 0 #000,0 12px 32px rgba(0,0,0,.55);padding:10px 14px}
   .cookie-banner[hidden]{display:none}
   .cookie-banner p{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted-strong)}
@@ -677,6 +692,13 @@
     </div>
     <h1 id="heroTitle">Checklist <span class="hero-ccxp">CCXP</span></h1>
     <p class="lead lead-public" id="heroLead">Monte seu roteiro em <strong>3 passos rápidos</strong>: escolha o dia, diga se já tem a credencial e — só se quiser — como vai chegar. A página mostra <strong>mapa, brindes e painéis</strong> com o passo a passo de cada um.</p>
+    <div class="hero-actions install-cta">
+      <button type="button" class="install-btn install-app-btn" id="installAppBtn" aria-label="Instalar o Checklist CCXP como aplicativo na tela inicial">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        Instalar App
+      </button>
+      <span class="install-note">Funciona offline</span>
+    </div>
   </div>
 </header>
 
@@ -703,10 +725,6 @@
         <button type="button" class="legal-link" data-open-modal="modalPrivacidade">Política de Privacidade</button>
         <button type="button" class="legal-link" data-open-modal="modalTermos">Termos de Uso</button>
         <button type="button" class="legal-link" data-open-modal="modalCookies">Cookies</button>
-        <button type="button" class="install-btn install-app-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-          Instalar App
-        </button>
       </nav>
       <p class="future-note" id="futureNote">Enquanto isso, o mundo da edição passada continua completo aqui do lado — é só tocar em “Navegar entre mundos”, no topo.</p>
     </div>
@@ -1191,7 +1209,7 @@ window.__CCXP_WORLD = (function(){
     <h3>Privacidade</h3>
     <p>O que você preenche (dia, credencial, meio de transporte, endereço de saída e itens marcados) fica <b>salvo automaticamente neste aparelho, neste navegador</b>, para você fechar a página e continuar de onde parou quando voltar. Esse salvamento é só local: não vai para nenhum servidor, não usa cookies e ninguém mais vê. Ele fica guardado até você tocar em <b>“Recomeçar”</b> (no topo da página), que apaga tudo e volta a preencher do zero — ou até você limpar os dados do navegador. Se abrir a página em outro aparelho ou navegador, ela começa em branco. Seu endereço e seu roteiro só saem do aparelho se você tocar em Maps/Waze, Google Agenda, baixar o .ics ou compartilhar — aí vão para o serviço ou para a pessoa que você escolher. Os arquivos que você baixa (roteiro .txt, foto do mapa e .ics) ficam salvos só no seu aparelho.</p>
     <h3>Uso sem internet</h3>
-    <p>Depois de aberta, a página funciona sem sinal nesta aba: checklist, mapa e pontos A–S. Links que abrem outros apps ou sites precisam de conexão. Melhor ainda: toque em <b>“Instalar App”</b> no rodapé para guardar o checklist na tela inicial — instalado, ele reabre mesmo sem internet. As cópias baixadas (roteiro .txt e foto do mapa) continuam valendo como reserva.</p>
+    <p>Depois de aberta, a página funciona sem sinal nesta aba: checklist, mapa e pontos A–S. Links que abrem outros apps ou sites precisam de conexão. Melhor ainda: toque em <b>“Instalar App”</b> no topo da página para guardar o checklist na tela inicial — instalado, ele reabre mesmo sem internet. As cópias baixadas (roteiro .txt e foto do mapa) continuam valendo como reserva.</p>
     <h3>Termos de uso</h3>
     <p>Página gratuita do Checklist CCXP — abre na edição do ano atual e guarda as passadas como arquivo —, sem login, cadastro ou pagamento. Mapa oficial © CCXP. Horários e atrações podem mudar — confira no app oficial da edição.</p>
     <p style="margin-top:8px"><b>© 2026 Felipe Barbosa Franceliano (@feb4rbosa). Todos os direitos reservados.</b></p>
@@ -1206,15 +1224,11 @@ window.__CCXP_WORLD = (function(){
 </footer>
 
 <div class="copyright-bar" role="contentinfo">
-  <strong>© 2026 Felipe Barbosa Franceliano (<a href="https://www.instagram.com/feb4rbosa/" target="_blank" rel="noopener" aria-label="Felipe Barbosa Franceliano no Instagram, @feb4rbosa">@feb4rbosa</a>).</strong> Todos os direitos reservados.
-  <nav class="legal-links" aria-label="Privacidade, termos e instalação do app">
+  <p class="copyright-copy"><strong>© 2026 Felipe Barbosa Franceliano (<a href="https://www.instagram.com/feb4rbosa/" target="_blank" rel="noopener" aria-label="Felipe Barbosa Franceliano no Instagram, @feb4rbosa">@feb4rbosa</a>).</strong> <span>Todos os direitos reservados.</span></p>
+  <nav class="legal-links" aria-label="Privacidade e termos">
     <button type="button" class="legal-link" data-open-modal="modalPrivacidade">Política de Privacidade</button>
     <button type="button" class="legal-link" data-open-modal="modalTermos">Termos de Uso</button>
     <button type="button" class="legal-link" data-open-modal="modalCookies">Cookies</button>
-    <button type="button" class="install-btn install-app-btn" id="installAppBtn">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-      Instalar App
-    </button>
   </nav>
 </div>
 
@@ -2952,7 +2966,13 @@ window.__CCXP_WORLD = (function(){
 
   /* Instalar App: prompt nativo no Android/Chrome; instruções no iOS Safari e demais. */
   var installBtns = Array.prototype.slice.call(document.querySelectorAll('.install-app-btn'));
-  function setInstallHidden(hidden){ installBtns.forEach(function(b){ b.hidden = hidden; }); }
+  function setInstallHidden(hidden){
+    installBtns.forEach(function(b){
+      b.hidden = hidden;
+      var cta = b.closest ? b.closest('.install-cta') : null;
+      if(cta) cta.hidden = hidden;
+    });
+  }
   var deferredPrompt = null;
   var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   if(isStandalone) setInstallHidden(true);

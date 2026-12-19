@@ -4,7 +4,7 @@
    (mesma pasta do index.html) para controlar a página inteira.
    Estratégia: navegação network-first (sempre tenta a versão nova) com
    fallback para o cache offline; arquivos do próprio site cache-first. */
-var CACHE = 'checklist-ccxp-v4';
+var CACHE = 'checklist-ccxp-v5';
 var SCOPE = self.registration.scope; // ex.: https://feb4rbosa.github.io/checklist-ccxp/
 var ESSENTIAL = [
   SCOPE + 'index.html',

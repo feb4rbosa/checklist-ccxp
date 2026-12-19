@@ -45,10 +45,11 @@ item**, salvando tudo **só no seu aparelho**.
   maskable, `display: "standalone"` e cores do tema.
 - **Service Worker** (`sw.js`): navegação network-first (sempre tenta a
   versão nova) com fallback offline; arquivos do site em cache.
-- Botão discreto **"Instalar App"** no rodapé: no Android/Chrome/Edge dispara
-  o prompt nativo (`beforeinstallprompt`); no iPhone/iPad (Safari) mostra a
-  dica *"Compartilhar → Adicionar à Tela de Início"*. Instalado, o checklist
-  reabre mesmo sem internet.
+- Botão **"Instalar App"** em destaque no topo da página (amarelo sólido, um
+  só, nas duas edições): no Android/Chrome/Edge dispara o prompt nativo
+  (`beforeinstallprompt`); no iPhone/iPad (Safari) mostra a dica
+  *"Compartilhar → Adicionar à Tela de Início"*. Instalado, o checklist
+  reabre mesmo sem internet — e o botão some quando já está instalado.
 
 ## 🔒 Privacidade e LGPD
 
